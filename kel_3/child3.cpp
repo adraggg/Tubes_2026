@@ -1,26 +1,27 @@
+
 #include "child3.h"
 
 void create_list_child3(List_child3 &L){
-  L.first = nullptr;
+    L.first = nullptr;
 }
 
 adr_child3 alokasi_child3(info_child3 x){
-  address P = new elm_child3;
+    adr_child3 P = new elm_child3;
     P->info = x;
-    P->pembeli = nullptr;
     P->next = nullptr;
     return P;
-  
 }
 
 void insert_last_child3(List_child3 &L, adr_child3 P){
-  if (L.first == nullptr) {
+    if (L.first == nullptr) {
         L.first = P;
     } else {
         adr_child3 Q = L.first;
+
         while (Q->next != nullptr) {
             Q = Q->next;
         }
+
         Q->next = P;
     }
 }
@@ -36,7 +37,7 @@ void delete_first_child3(List_child3 &L, adr_child3 &P){
 }
 
 void delete_last_child3(List_child3 &L, adr_child3 &P){
-  adr_child3 Q;
+    adr_child3 Q;
 
     if (L.first == nullptr) {
         P = nullptr;
@@ -46,17 +47,17 @@ void delete_last_child3(List_child3 &L, adr_child3 &P){
     } else {
         Q = L.first;
 
-        while (Q->next->next != NULL) {
+        while (Q->next->next != nullptr) {
             Q = Q->next;
         }
 
         P = Q->next;
-        Q->next = NULL;
+        Q->next = nullptr;
     }
 }
 
 void delete_child3(List_child3 &L, adr_child3 &P){
-  adr_child3 Q;
+    adr_child3 Q;
 
     if (L.first == nullptr || P == nullptr) {
         P = nullptr;
@@ -79,9 +80,28 @@ void delete_child3(List_child3 &L, adr_child3 &P){
 }
 
 void print_list_child3(List_child3 L, bool all){
+    adr_child3 P = L.first;
 
+    if (P == nullptr) {
+        cout << "List Resi Kosong!" << endl;
+    } else {
+        while (P != nullptr) {
+            print_data(P->info, all);
+            P = P->next;
+        }
+    }
 }
+
 adr_child3 find_element_child3(List_child3 L, info_child3 x){
+    adr_child3 P = L.first;
 
+    while (P != nullptr) {
+        if (P->info.id == x.id) {
+            return P;
+        }
+
+        P = P->next;
+    }
+
+    return nullptr;
 }
-
