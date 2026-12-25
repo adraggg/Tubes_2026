@@ -6,14 +6,16 @@
 #include <iostream>
 using namespace std;
 
-
 typedef struct elm_child3 *adr_child3;
 
 struct elm_child3 {
     info_child3 info;
+    adr_pembeli pembeli;
+    adr_child3 next;
 };
 
 struct List_child3 {
+    adr_child3 first;
 };
 
 void create_list_child3(List_child3 &L);
@@ -28,5 +30,4 @@ void delete_child3(List_child3 &L, adr_child3 &P);
 void print_list_child3(List_child3 L, bool all);
 adr_child3 find_element_child3(List_child3 L, info_child3 x);
 
-
-#endif // CHILD3_H_INCLUDED
+#endif
