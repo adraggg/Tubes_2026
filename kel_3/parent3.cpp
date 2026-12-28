@@ -85,7 +85,7 @@ void print_list_parent3(List_parent3 L, bool all) {
         return;
     }
     while (P != nullptr) {
-        cout << P->info << endl;
+       print_data(P->info, all);
         if (all) {
             print_list_child3(P->child, all);
         }
@@ -96,7 +96,7 @@ void print_list_parent3(List_parent3 L, bool all) {
 adr_parent3 find_element_parent3(List_parent3 L, info_parent3 x) {
     adr_parent3 P = L.first;
     while (P != nullptr) {
-        if (P->info == x) {   
+      if (P->info.id == x.id) { 
             return P;
         }
         P = P->next;
