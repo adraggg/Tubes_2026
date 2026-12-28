@@ -63,6 +63,14 @@ void main_menu(){
             break;
         case 4:
             cout << ">> Modul Test Integrasi\n";
+            cout << "\n--- Produk ---\n";
+            print_list_child1(L_c1, true);
+            cout << "\n--- Toko dan produknya ---\n";
+            print_list_parent1(L_p1, true);
+            cout << "\n--- Pembeli dan keranjang ---\n";
+            print_list_parent2(L_p2, true);
+            cout << "\n--- Data Kelompok 3 ---\n";
+            print_list_parent3(L_p3, true);
             break;
         case 0:
             cout << "Sistem ditutup.\n";
