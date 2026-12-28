@@ -10,7 +10,6 @@ typedef struct elm_child3 *adr_child3;
 
 struct elm_child3 {
     info_child3 info;
-    adr_pembeli pembeli;
     adr_child3 next;
 };
 
