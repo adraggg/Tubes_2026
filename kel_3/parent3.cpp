@@ -78,14 +78,17 @@ void delete_parent3(List_parent3 &L, adr_parent3 &P) {
     }
 }
 
-void print_list_parent3(List_parent3 L) {
+void print_list_parent3(List_parent3 L, bool all) {
     adr_parent3 P = L.first;
     if (P == nullptr) {
         cout << "List parent kosong" << endl;
         return;
     }
     while (P != nullptr) {
-        cout << P->info << endl;  
+        cout << P->info << endl;
+        if (all) {
+            print_list_child3(P->child, all);
+        }
         P = P->next;
     }
 }
