@@ -54,7 +54,7 @@ void menu_3(List_parent3 &L_p3) {
             if (find_element_parent3(L_p3, x_p) != nullptr) {
                 cout << "ID sudah dipakai.\n";
             } else {
-                x_p.nama = input("Masukkan Nama PARENT: ");
+                x_p.id = input("Masukkan Nama PARENT: ");
                 insert_last_parent3(L_p3, alokasi_parent3(x_p));
                 cout << "PARENT berhasil ditambahkan.\n";
             }
@@ -62,7 +62,7 @@ void menu_3(List_parent3 &L_p3) {
             print_list_parent3(L_p3, false);
         } else if (pilihan == 3) {
             P = pilih_parent(L_p3);
-            if (P != nullptr) cout << "Ditemukan: " << P->info.nama << endl;
+            if (P != nullptr) cout << "Ditemukan: " << P->info.id << endl;
         } else if (pilihan == 4) {
             P = pilih_parent(L_p3);
             if (P != nullptr) {
@@ -70,7 +70,7 @@ void menu_3(List_parent3 &L_p3) {
                 if (find_element_child3(P->child, x_c) != nullptr) {
                     cout << "ID sudah dipakai.\n";
                 } else {
-                    x_c.nama = input("Masukkan Nama CHILD: ");
+                    x_c.id = input("Masukkan Nama CHILD: ");
                     add_child3(P, alokasi_child3(x_c));
                     cout << "CHILD berhasil ditambahkan.\n";
                 }
@@ -81,7 +81,7 @@ void menu_3(List_parent3 &L_p3) {
         } else if (pilihan == 6) {
             P = pilih_parent(L_p3);
             if (P != nullptr) C = pilih_child(P);
-            if (C != nullptr) cout << "Ditemukan: " << C->info.nama << endl;
+            if (C != nullptr) cout << "Ditemukan: " << C->info.id << endl;
         } else if (pilihan == 7) {
             P = pilih_parent(L_p3);
             if (P != nullptr) C = pilih_child(P);
